@@ -12,7 +12,7 @@ class FlowerClient:
             page = await client.get_flowers(page=1, page_size=20)
     """
 
-    def __init__(self, base_url: str = DEFAULT_BASE_URL, verify_ssl: bool = False) -> None:
+    def __init__(self, base_url: str = DEFAULT_BASE_URL, verify_ssl: bool = True) -> None:
         self._base_url = base_url
         self._client = httpx.AsyncClient(base_url=self._base_url, verify=verify_ssl)
 

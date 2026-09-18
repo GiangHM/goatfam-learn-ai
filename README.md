@@ -14,7 +14,7 @@ pip install -e ".[dev]"
 ## Run the example
 
 ```bash
-python -m flower_eshop_client.main
+python -m flowershop.main
 ```
 
 This calls `GET /api/FlowerEshop/Flowers?page=1&pageSize=20` on
