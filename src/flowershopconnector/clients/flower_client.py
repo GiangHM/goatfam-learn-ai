@@ -1,8 +1,8 @@
 import httpx
 
-from flowershop.models.flower import FlowerListResponse
+from flowershopconnector.models.flower import FlowerListResponse
 
-DEFAULT_BASE_URL = "https://localhost:7204/api/FlowerEshop"
+DEFAULT_BASE_URL = "http://flowershop-uat.goatfam.com/api/FlowerEshop"
 
 class FlowerClient:
     """Thin async wrapper around the FlowerEshop /Flowers endpoint.
