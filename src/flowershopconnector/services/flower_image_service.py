@@ -34,27 +34,29 @@ class FlowerImageService:
         b64_image = base64.b64encode(image_bytes).decode("ascii")
         data_url = f"data:{content_type};base64,{b64_image}"
 
-        completion = await self._openai_client.chat.completions.parse(
+        response = await self._openai_client.responses.parse(
             model=self._model,
-            messages=[
+            input=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": "Please identify this flower image:"},
-                        {"type": "image_url", "image_url": {"url": data_url}},
+                        {"type": "input_text", "text": "Please identify this flower image:"},
+                        {"type": "input_image", "image_url": data_url},
                     ],
                 },
             ],
-            response_format=FlowerImageDescription,
+            text_format=FlowerImageDescription,
         )
 
-        message = completion.choices[0].message
-        if message.refusal:
-            raise ModelRefusalError(message.refusal)
-        if message.parsed is None:
+        for item in response.output:
+            if item.type == "message":
+                for part in item.content:
+                    if part.type == "refusal":
+                        raise ModelRefusalError(part.refusal)
+        if response.output_parsed is None:
             raise RuntimeError("Model returned no parsed content.")
 
-        return message.parsed
+        return response.output_parsed
 
         

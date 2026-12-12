@@ -49,27 +49,29 @@ class FlowerRecommendationService:
             ensure_ascii=False,
         )
 
-        completion = await self._openai_client.chat.completions.parse(
+        response = await self._openai_client.responses.parse(
             model=self._model,
-            messages=[
+            input=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {
                     "role": "user",
                     "content": f"Product list (JSON):\n{products_json}\n\nCustomer request:\n{query}",
                 },
             ],
-            response_format=RecommendationResult,
+            text_format=RecommendationResult,
         )
 
-        message = completion.choices[0].message
-        if message.refusal:
-            raise ModelRefusalError(message.refusal)
-        if message.parsed is None:
+        for item in response.output:
+            if item.type == "message":
+                for part in item.content:
+                    if part.type == "refusal":
+                        raise ModelRefusalError(part.refusal)
+        if response.output_parsed is None:
             raise RuntimeError("Model returned no parsed content.")
 
         results: list[RecommendedFlower] = []
         seen: set[int] = set()
-        for rec in message.parsed.recommendations:
+        for rec in response.output_parsed.recommendations:
             flower = catalog.get(rec.flower_id)
             if flower is None:
                 logger.warning("Model returned unknown flower id %s; dropped.", rec.flower_id)
