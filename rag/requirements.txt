@@ -1,0 +1,6 @@
+langchain==1.5.2
+python-dotenv==1.2.4
+langchain-openai==1.8.5
+langchain-pdfmuse==0.1.0
+langchain-text-splitters==1.0.0
+numpy
