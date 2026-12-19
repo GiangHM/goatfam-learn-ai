@@ -1,6 +1,6 @@
 import httpx
 
-from flowershopconnector.models.flower import FlowerListResponse
+from src.models.flower import FlowerListResponse
 
 DEFAULT_BASE_URL = "http://flowershop-uat.goatfam.com/api/FlowerEshop"
 

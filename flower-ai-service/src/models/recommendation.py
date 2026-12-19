@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
-from flowershopconnector.models.flower import Flower
+from src.models.flower import Flower
 
 
 class RecommendRequest(BaseModel):

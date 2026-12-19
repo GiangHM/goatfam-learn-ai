@@ -3,11 +3,11 @@ import logging
 
 from openai import AsyncOpenAI
 
-from flowershopconnector.clients.flower_client import FlowerClient
-from flowershopconnector.models.flower import Flower
-from flowershopconnector.models.recommendation import RecommendedFlower
-from flowershopconnector.models.vision import RecommendationResult
-from flowershopconnector.services.flower_image_service import ModelRefusalError
+from src.clients.flower_client import FlowerClient
+from src.models.flower import Flower
+from src.models.recommendation import RecommendedFlower
+from src.models.vision import RecommendationResult
+from src.services.flower_image_service import ModelRefusalError
 
 logger = logging.getLogger(__name__)
 

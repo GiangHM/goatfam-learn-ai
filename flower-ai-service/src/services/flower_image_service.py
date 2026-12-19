@@ -2,7 +2,7 @@ import base64
 import logging
 
 from openai import AsyncOpenAI
-from flowershopconnector.models.vision import FlowerImageDescription
+from src.models.vision import FlowerImageDescription
 
 logger = logging.getLogger(__name__)
 

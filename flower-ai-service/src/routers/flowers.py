@@ -1,17 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile
 
-from flowershopconnector.clients.flower_client import FlowerClient
-from flowershopconnector.config import Settings, get_settings
-from flowershopconnector.dependencies import (
+from src.clients.flower_client import FlowerClient
+from src.config import Settings, get_settings
+from src.dependencies import (
     get_flower_client,
     get_image_service,
     get_recommendation_service,
 )
-from flowershopconnector.models.flower import FlowerListResponse
-from flowershopconnector.models.recommendation import RecommendedFlower, RecommendRequest
-from flowershopconnector.models.vision import FlowerImageDescription
-from flowershopconnector.services.flower_image_service import FlowerImageService
-from flowershopconnector.services.flower_recommendation_service import (
+from src.models.flower import FlowerListResponse
+from src.models.recommendation import RecommendedFlower, RecommendRequest
+from src.models.vision import FlowerImageDescription
+from src.services.flower_image_service import FlowerImageService
+from src.services.flower_recommendation_service import (
     FlowerRecommendationService,
 )
 

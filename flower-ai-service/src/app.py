@@ -7,10 +7,10 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from openai import AsyncOpenAI
 
-from flowershopconnector.clients.flower_client import FlowerClient
-from flowershopconnector.config import get_settings
-from flowershopconnector.routers import flowers
-from flowershopconnector.services.flower_image_service import ModelRefusalError
+from src.clients.flower_client import FlowerClient
+from src.config import get_settings
+from src.routers import flowers
+from src.services.flower_image_service import ModelRefusalError
 
 logger = logging.getLogger(__name__)
 

@@ -1,10 +1,10 @@
 from fastapi import Depends, Request
 from openai import AsyncOpenAI
 
-from flowershopconnector.clients.flower_client import FlowerClient
-from flowershopconnector.config import Settings, get_settings
-from flowershopconnector.services.flower_image_service import FlowerImageService
-from flowershopconnector.services.flower_recommendation_service import (
+from src.clients.flower_client import FlowerClient
+from src.config import Settings, get_settings
+from src.services.flower_image_service import FlowerImageService
+from src.services.flower_recommendation_service import (
     FlowerRecommendationService,
 )
 
